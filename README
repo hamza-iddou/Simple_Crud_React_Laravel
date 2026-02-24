@@ -1,0 +1,57 @@
+Laravel React CRUD App
+A simple CRUD app with Laravel backend and React frontend.
+
+Tech Stack
+Backend: Laravel API
+
+Frontend: React + React Router + Axios + Bootstrap
+
+Features
+Create, Read, Update, Delete products
+
+Image upload
+
+Quick Setup
+Backend (Laravel)
+bash
+cd laravel-backend
+composer install
+php artisan migrate
+php artisan storage:link
+php artisan serve
+API: http://127.0.0.1:8000
+
+Frontend (React)
+bash
+cd react-frontend
+npm install
+npm start
+App: http://localhost:3000
+
+API Routes
+GET /api/products
+
+GET /api/products/{id}
+
+POST /api/products
+
+POST /api/products/{id} (with _method=PATCH)
+
+DELETE /api/products/{id}
+
+Database
+Table: products
+
+id
+
+title
+
+description
+
+image
+
+timestamps
+
+Note
+Add _method: 'PATCH' in FormData when updating products.
+
