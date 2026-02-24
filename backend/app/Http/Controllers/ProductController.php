@@ -65,12 +65,12 @@ class ProductController extends Controller
 
     if ($request->hasFile('image')) {
 
-        // delete old image
+        
         if ($product->image && Storage::disk('public')->exists("product/image/{$product->image}")) {
             Storage::disk('public')->delete("product/image/{$product->image}");
         }
 
-        // store new image
+        
         $imageName = Str::random() . "." . $request->image->getClientOriginalExtension();
 
         Storage::disk('public')->putFileAs('product/image', $request->image, $imageName);

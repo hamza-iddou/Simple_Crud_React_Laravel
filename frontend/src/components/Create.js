@@ -1,10 +1,11 @@
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 const Create = () => {
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
-  const [descreption, setDescreption] = useState("");
+  const [description, setDescription] = useState(""); 
   const [image, setImage] = useState("");
 
   const changeHandler = (e) => {
@@ -16,22 +17,20 @@ const Create = () => {
 
     const formData = new FormData();
     formData.append("title", title);
-    formData.append("description", descreption);
+    formData.append("descreption", description); 
     formData.append("image", image);
 
-    await axios
-      .post("http://127.0.0.1:8000/api/products", formData)
-      .then(({ data }) => {
-        console.log(data.message);
-        navigate("/");
-      })
-      .catch(({ response }) => {
-        if (response.status == 442) {
-          console.log(response.data.errors);
-        } else {
-          console.log(response.data.message);
-        }
-      });
+    try {
+      const { data } = await axios.post("http://127.0.0.1:8000/api/products", formData);
+      console.log(data.message);
+      navigate("/");
+    } catch (error) {
+      if (error.response && error.response.status === 422) {
+        console.log(error.response.data.errors);
+      } else {
+        console.log(error.response?.data?.message || "An error occurred");
+      }
+    }
   };
 
   return (
@@ -40,50 +39,45 @@ const Create = () => {
         <div className="col-12 col-sm-12 col-md-12">
           <div className="card">
             <div className="card-body">
-              <h3 className="crad-title">Create Form</h3>
+              <h3 className="card-title">Create Form</h3>
               <hr />
-              <hr />
-              <div className="">
-                <form onSubmit={createProduct}>
-                  <div className="mb-3">
-                    <label>Title</label>
-                    <input
-                      type="text"
-                      class="form-control"
-                      placeholder="Enter Title"
-                      value={title}
-                      onChange={(e) => setTitle(e.target.value)}
-                    />
-                  </div>
+              <form onSubmit={createProduct}>
+                <div className="mb-3">
+                  <label>Title</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter Title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                  />
+                </div>
 
-                  <div className="mb-3">
-                    <label>Title</label>
-                    <textarea
-                      type="text"
-                      class="form-control"
-                      placeholder="Enter Descreption"
-                      value={descreption}
-                      onChange={(e) => setDescreption(e.target.value)}
-                    ></textarea>
-                  </div>
+                <div className="mb-3">
+                  <label>Description</label>
+                  <textarea
+                    className="form-control" // Fixed class to className
+                    placeholder="Enter Description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                  ></textarea>
+                </div>
 
-                  <div className="mb-3">
-                    <label>Title</label>
-                    <input
-                      type="file"
-                      class="form-control"
-                      placeholder="Enter Title"
-                      onChange={changeHandler}
-                    />
-                  </div>
+                <div className="mb-3">
+                  <label>Image</label>
+                  <input
+                    type="file"
+                    className="form-control"
+                    onChange={changeHandler}
+                  />
+                </div>
 
-                  <div className="mb-3">
-                    <button type="submit" className="btn btn-primary">
-                      Save
-                    </button>
-                  </div>
-                </form>
-              </div>
+                <div className="mb-3">
+                  <button type="submit" className="btn btn-primary">
+                    Save
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
